@@ -1,0 +1,56 @@
+/* ===== Sidebar ===== */
+
+/* Light Mode */
+.sidebar {
+    background: #ffffff;
+}
+
+.sidebar .nav-link,
+.sidebar .sub-menu a,
+.sidebar h2,
+.sidebar span {
+    color: #374151;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .sub-menu a:hover {
+    background: #f3f4f6;
+    color: #2563eb;
+}
+
+/* Dark Mode */
+html.dark .sidebar {
+    background: #0e1726 !important;
+}
+
+html.dark .sidebar .h-full {
+    background: #0e1726 !important;
+}
+
+html.dark .sidebar .nav-link,
+html.dark .sidebar .sub-menu a,
+html.dark .sidebar h2,
+html.dark .sidebar span {
+    color: #94a3b8 !important;
+}
+
+html.dark .sidebar .nav-link:hover,
+html.dark .sidebar .sub-menu a:hover {
+    background: rgba(255,255,255,.08) !important;
+    color: #ffffff !important;
+}
+
+html.dark .sidebar .nav-link.active,
+html.dark .sidebar .sub-menu a.active {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
+}
+
+html.dark .sidebar svg {
+    color: #94a3b8;
+}
+
+html.dark .sidebar .nav-link:hover svg,
+html.dark .sidebar .nav-link.active svg {
+    color: #ffffff;
+}
