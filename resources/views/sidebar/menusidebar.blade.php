@@ -57,11 +57,26 @@
                     <svg class="hidden h-5 w-4 flex-none" viewbox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
-                    <span>Apps</span>
+                    <span>Menu</span>
                 </h2>
 
                 <li class="nav-item">
                     <ul>
+
+                        <li class="nav-item">
+                            <a href="{{ route('users.index') }}" class="{{ set_active(['users.index']) }} group">
+                                <div class="flex items-center">
+                          <svg class="shrink-0 group-hover:!text-primary" width="20" height="20" viewBox="0 0 24 24">
+                                <circle opacity="0.5" cx="15" cy="6" r="3" fill="currentColor"></circle>
+                                <ellipse opacity="0.5" cx="16" cy="17" rx="5" ry="3" fill="currentColor"></ellipse>
+                                <circle cx="9" cy="6" r="4" fill="currentColor"></circle>
+                                <ellipse cx="9" cy="17" rx="7" ry="4" fill="currentColor"></ellipse>
+                            </svg>
+                                    <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Users</span>
+                                </div>
+                            </a>
+                        </li>
+
                         <li class="nav-item">
                             <a href="{{ route('apps/chat') }}" class="{{ set_active(['apps/chat']) }} group">
                                 <div class="flex items-center">
@@ -73,6 +88,9 @@
                                 </div>
                             </a>
                         </li>
+
+
+
                         <li class="nav-item">
                             <a href="{{ route('apps/mailbox') }}" class="{{ set_active(['apps/mailbox']) }} group">
                                 <div class="flex items-center">

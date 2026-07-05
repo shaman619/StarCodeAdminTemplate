@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>{{ ucfirst(str_replace('/', ' ', Route::currentRouteName())) }}</title>
+    <title>@yield('title', ucfirst(str_replace('.', ' ', Route::currentRouteName())))</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/x-icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1669,7 +1669,40 @@
                 },
             }));
         });
+
+        function showSuccess(message) {
+    Swal.fire({
+        icon: 'success',
+        title: 'Success',
+        text: message,
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#198754',
+        allowOutsideClick: false
+    });
+}
+
+function showError(message) {
+    Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: message,
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#dc3545',
+        allowOutsideClick: false
+    });
+}
+
+function showValidation(message) {
+    Swal.fire({
+        icon: 'warning',
+        title: 'Validation Error',
+        text: message,
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#ffc107'
+    });
+}
     </script>
+
     @yield('scripts')
 </body>
 

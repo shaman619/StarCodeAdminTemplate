@@ -7,7 +7,7 @@
         <!-- Page heading -->
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-5 gap-3">
             <h4 class="text-xl font-semibold dark:text-white">Users</h4>
-            <button type="button" onclick="openCreateModal()" class="btn btn-primary">
+            <button type="button" onclick="openCreateModal()" class="btn btn-outline-primary">
                 Add User
             </button>
         </div>
@@ -39,6 +39,7 @@
     </div>
 
     @include('users.create')
+    @include('users.edit')
 
 @endsection
 
@@ -90,71 +91,66 @@
                 }
             });
 
-            // AJAX handling for creation form
-            $('#createUserForm').on('submit', function(e) {
+            $('#createUserForm').submit(function(e) {
+
                 e.preventDefault();
 
-                // HTML5 validation
-                if (!this.checkValidity()) {
-                    this.reportValidity();
-                    return;
-                }
-
                 $('.error-text').text('');
-                $('#submitBtn').prop('disabled', true).text('Adding...');
+
+                $('#submitBtn')
+                    .prop('disabled', true)
+                    .text('Adding...');
 
                 $.ajax({
+
                     url: "{{ route('users.store') }}",
                     type: "POST",
                     data: $(this).serialize(),
-                    dataType: "json",
 
                     success: function(response) {
-                        if (response.success) {
 
-                            closeCreateModal();
+                        $('#createUserForm')[0].reset();
 
-                            $('#createUserForm')[0].reset();
+                        closeCreateModal();
 
-                            if ($.fn.DataTable.isDataTable('#usersTable')) {
-                                $('#usersTable').DataTable().ajax.reload(null, false);
-                            }
+                        table.ajax.reload(null, false);
 
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success',
-                                text: response.message,
-                                timer: 2000,
-                                showConfirmButton: false
-                            });
-                        }
+                        showSuccess(response.message);
+
                     },
 
                     error: function(xhr) {
 
-                        $('.error-text').text('');
-
                         if (xhr.status === 422) {
 
+                            $('.error-text').text('');
+
                             $.each(xhr.responseJSON.errors, function(key, value) {
+
                                 $('.' + key + '_err').text(value[0]);
+
                             });
+
+                            showValidation('Please correct the highlighted fields.');
 
                         } else {
 
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: xhr.responseJSON?.message ||
-                                    'Something went wrong.'
-                            });
+                            showError('Something went wrong. Please try again.');
+
                         }
+
                     },
 
                     complete: function() {
-                        $('#submitBtn').prop('disabled', false).text('Add User');
+
+                        $('#submitBtn')
+                            .prop('disabled', false)
+                            .text('Add User');
+
                     }
+
                 });
+
             });
 
             // Close modal when clicking on overlay
@@ -167,6 +163,7 @@
 
         // Modal triggers
         function openCreateModal() {
+            console.log('Modal Open');
             $('#createUserForm')[0].reset();
             $('.error-text').text('');
 
@@ -177,11 +174,119 @@
             }, 10);
         }
 
+        function editUser(id)
+        {
+            $('.error-text').text('');
+
+            let url = "{{ route('users.edit', ':id') }}";
+            url = url.replace(':id', id);
+
+            $.get(url, function(response) {
+
+                $('#edit_id').val(response.id);
+                $('#edit_name').val(response.name);
+                $('#edit_email').val(response.email);
+
+                $('#edit_password').val('');
+                $('#edit_password_confirmation').val('');
+
+                $('#editUserModal')
+                    .removeClass('hidden')
+                    .addClass('flex');
+
+                setTimeout(function () {
+                    $('#editUserModal > div')
+                        .removeClass('scale-95')
+                        .addClass('scale-100');
+                }, 10);
+
+            });
+        }
+
+        $('#editUserForm').submit(function(e){
+
+            e.preventDefault();
+
+            $('.error-text').text('');
+
+            let id = $('#edit_id').val();
+
+            let url = "{{ route('users.update', ':id') }}";
+            url = url.replace(':id', id);
+
+            $('#updateBtn')
+                .prop('disabled',true)
+                .text('Updating...');
+
+            $.ajax({
+
+                url: url,
+                type: "POST", 
+                data: $('#editUserForm').serialize(),
+
+                success: function(response) {
+
+                    closeEditModal();
+
+                    table.ajax.reload(null, false);
+
+                    showSuccess(response.message);
+
+                },
+
+                error: function(xhr) {
+
+                    if (xhr.status === 422) {
+
+                        $('.error-text').text('');
+
+                        $.each(xhr.responseJSON.errors, function(key, value) {
+                            $('.edit_' + key + '_err').text(value[0]);
+                        });
+
+                        showValidation('Please correct the highlighted fields.');
+
+                    } else {
+
+                        showError('Something went wrong. Please try again.');
+
+                    }
+
+                },
+                complete:function(){
+
+                    $('#updateBtn')
+                        .prop('disabled',false)
+                        .text('Update User');
+
+                }
+
+            });
+
+        });
+
         function closeCreateModal() {
             $('#createUserModal > div').removeClass('scale-100').addClass('scale-95');
             setTimeout(() => {
                 $('#createUserModal').addClass('hidden').removeClass('flex');
             }, 150);
         }
+
+        function closeEditModal()
+        {
+            $('#editUserModal > div')
+                .removeClass('scale-100')
+                .addClass('scale-95');
+
+            setTimeout(function(){
+
+                $('#editUserModal')
+                    .addClass('hidden')
+                    .removeClass('flex');
+
+            },150);
+        }
+
     </script>
+
 @endsection
