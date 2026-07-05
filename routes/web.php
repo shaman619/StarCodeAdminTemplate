@@ -4,6 +4,7 @@ use App\Http\Controllers\AppsController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,11 @@ Route::group(['middleware' => 'auth'], function () {
     //Users    
     Route::get('users-datatable', [UsersController::class,'datatable'])->name('users.datatable');
     Route::resource('users', UsersController::class);
+
+    //Permissions
+    Route::get('permissions-datatable', [PermissionController::class,'datatable'])->name('permissions.datatable');
+    Route::resource('permission', PermissionController::class);
+
 
 });
 

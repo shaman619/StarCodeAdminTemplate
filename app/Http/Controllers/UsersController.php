@@ -36,8 +36,6 @@ class UsersController extends Controller
                 return $user->created_at->format('d M, Y g:i A');
             })
 
-
-
             ->addColumn('action', function ($user) {
 
                 return '
