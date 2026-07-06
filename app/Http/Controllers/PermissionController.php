@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 use Spatie\Permission\Models\Permission;
 use Yajra\DataTables\DataTables;
 
@@ -52,21 +54,42 @@ class PermissionController extends Controller
                     </button>
 
                     <button type="button"
-                        onclick="viewPermission(' . $permission->id . ')"
-                        class="hover:text-primary"
-                        title="View Permission">
+                        onclick="deletePermission(' . $permission->id . ')"
+                        class="hover:text-danger"
+                        title="Delete Permission">
 
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                             xmlns="http://www.w3.org/2000/svg" class="w-5 h-5">
-                            <path opacity="0.5"
-                                d="M3.27489 15.2957C2.42496 14.1915 2 13.6394 2 12C2 10.3606 2.42496 9.80853 3.27489 8.70433C4.97196 6.49956 7.81811 4 12 4C16.1819 4 19.028 6.49956 20.7251 8.70433C21.575 9.80853 22 10.3606 22 12C22 13.6394 21.575 14.1915 20.7251 15.2957C19.028 17.5004 16.1819 20 12 20C7.81811 20 4.97196 17.5004 3.27489 15.2957Z"
-                                stroke="currentColor" stroke-width="1.5"></path>
+
+                            <path d="M20.5 6H3.5"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"></path>
 
                             <path
-                                d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z"
-                                stroke="currentColor" stroke-width="1.5"></path>
-                        </svg>
+                                d="M18.8334 8.5L18.3735 15.3991C18.1965 18.054 18.108 19.3815 17.243 20.1907C16.378 21 15.0476 21 12.3868 21H11.6134C8.9526 21 7.6222 21 6.75719 20.1907C5.89218 19.3815 5.80368 18.054 5.62669 15.3991L5.16675 8.5"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"></path>
 
+                            <path opacity="0.5"
+                                d="M9.5 11L10 16"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"></path>
+
+                            <path opacity="0.5"
+                                d="M14.5 11L14 16"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"></path>
+
+                            <path opacity="0.5"
+                                d="M6.5 6C6.55588 6 6.58382 6 6.60915 5.99936C7.43259 5.97849 8.15902 5.45491 8.43922 4.68032C8.44784 4.65649 8.45667 4.62999 8.47434 4.57697L8.57143 4.28571C8.65431 4.03708 8.69575 3.91276 8.75071 3.8072C8.97001 3.38607 9.37574 3.09364 9.84461 3.01877C9.96213 3 10.0932 3 10.3553 3H13.6447C13.9068 3 14.0379 3 14.1554 3.01877C14.6243 3.09364 15.03 3.38607 15.2493 3.8072C15.3043 3.91276 15.3457 4.03708 15.4286 4.28571L15.5257 4.57697C15.5433 4.62992 15.5522 4.65651 15.5608 4.68032C15.841 5.45491 16.5674 5.97849 17.3909 5.99936C17.4162 6 17.4441 6 17.5 6"
+                                stroke="currentColor"
+                                stroke-width="1.5"></path>
+
+                        </svg>
                     </button>
                 </div>';
             })
@@ -74,5 +97,103 @@ class PermissionController extends Controller
             ->rawColumns(['action'])
             ->make(true);
     }
+
+
+    public function store(Request $request)
+    {
+        // dd($request->all());
+        $validator = Validator::make($request->all(), [
+            'display_name'     => 'required|string|max:255',
+            'name'    => 'required|string|max:255|unique:permissions,name',
+        ], [
+            'name.unique' => 'This name is already taken. Please choose another.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors'  => $validator->errors(),
+            ], 422);
+        }
+
+        try {
+            $permission = new Permission();
+            $permission->name = $request->name;
+            $permission->display_name = $request->display_name;
+            $permission->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Permission created successfully.',
+            ]);
+        } catch (\Exception $e) {
+            Log::error($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create permission.',
+            ], 500);
+        }
+    }   
+
+    public function edit(Permission $permission)
+    {
+        return response()->json($permission);
+    }
+
+    public function update(Request $request, Permission $permission)
+    {
+        $validator = Validator::make($request->all(), [
+            'display_name' => 'required|string|max:255',
+            'name'         => 'required|string|max:255|unique:permissions,name,' . $permission->id,
+        ], [
+            'name.unique' => 'This name is already taken. Please choose another.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'errors'  => $validator->errors(),
+            ], 422);
+        }
+
+        try {
+            $permission->name = $request->name;
+            $permission->display_name = $request->display_name;
+            $permission->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Permission updated successfully.',
+            ]);
+        } catch (\Exception $e) {
+            Log::error($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update permission.',
+            ], 500);
+        }
+    }
+
+    public function destroy(Permission $permission)
+    {
+        try {
+            $permission->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Permission deleted successfully.',
+            ]);
+        } catch (\Exception $e) {
+            Log::error($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete permission.',
+            ], 500);
+        }
+    }
+
 
 }

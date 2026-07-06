@@ -185,7 +185,7 @@
 
                 $('#edit_id').val(response.id);
                 $('#edit_name').val(response.name);
-                $('#edit_email').val(response.email);
+                $('#edit_display_name').val(response.display_name);
 
                 $('#editPermissionModal')
                     .removeClass('hidden')
@@ -261,6 +261,41 @@
             });
 
         });
+
+        function deletePermission(id) {
+
+            Swal.fire({
+                title: 'Delete Permission?',
+                text: 'This action cannot be undone.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, Delete',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#d33'
+            }).then((result) => {
+
+                if (!result.isConfirmed) return;
+
+                let url = "{{ route('permission.destroy', ':id') }}";
+                url = url.replace(':id', id);
+
+                $.ajax({
+                    url: url,
+                    type: "DELETE",
+                    data: {
+                        _token: "{{ csrf_token() }}"
+                    },
+                    success: function(response) {
+                        table.ajax.reload(null, false);
+                        showSuccess(response.message);
+                    },
+                    error: function() {
+                        showError('Something went wrong. Please try again.');
+                    }
+                });
+
+            });
+        }
 
         function closeCreateModal() {
             $('#createPermissionModal > div').removeClass('scale-100').addClass('scale-95');

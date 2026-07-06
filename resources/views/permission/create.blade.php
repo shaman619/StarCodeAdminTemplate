@@ -22,7 +22,7 @@
                             class="">Display Name <span
                                 class="text-danger">*</span></label>
                         <input type="text" name="display_name" id="display_name" required placeholder="Enter Display Name"
-                            class="form-input text-normal">
+                            class="form-input text-normal font-normal">
                         <span class="text-xs text-dangererror-text display_name_err mt-1 block"></span>
                     </div>
 
@@ -31,7 +31,7 @@
                             class="">Name <span
                                 class="text-danger">*</span></label>
                         <input type="text" name="name" id="name" required placeholder="Enter Name"
-                            class="form-input text-normal">
+                            class="form-input text-normal font-normal">
                         <span class="text-xs text-dangererror-text name_err mt-1 block"></span>
                     </div>
 

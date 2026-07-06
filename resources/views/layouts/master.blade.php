@@ -1671,36 +1671,36 @@
         });
 
         function showSuccess(message) {
-    Swal.fire({
-        icon: 'success',
-        title: 'Success',
-        text: message,
-        confirmButtonText: 'OK',
-        confirmButtonColor: '#198754',
-        allowOutsideClick: false
-    });
-}
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: message,
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#198754',
+                allowOutsideClick: false
+            });
+        }
 
-function showError(message) {
-    Swal.fire({
-        icon: 'error',
-        title: 'Error',
-        text: message,
-        confirmButtonText: 'OK',
-        confirmButtonColor: '#dc3545',
-        allowOutsideClick: false
-    });
-}
+        function showError(message) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: message,
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#dc3545',
+                allowOutsideClick: false
+            });
+        }
 
-function showValidation(message) {
-    Swal.fire({
-        icon: 'warning',
-        title: 'Validation Error',
-        text: message,
-        confirmButtonText: 'OK',
-        confirmButtonColor: '#ffc107'
-    });
-}
+        function showValidation(message) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Validation Error',
+                text: message,
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#ffc107'
+            });
+        }
     </script>
 
     @yield('scripts')

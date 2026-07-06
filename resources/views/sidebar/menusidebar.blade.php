@@ -66,13 +66,57 @@
                         <li class="nav-item">
                             <a href="{{ route('users.index') }}" class="{{ set_active(['users.index']) }} group">
                                 <div class="flex items-center">
-                          <svg class="shrink-0 group-hover:!text-primary" width="20" height="20" viewBox="0 0 24 24">
-                                <circle opacity="0.5" cx="15" cy="6" r="3" fill="currentColor"></circle>
-                                <ellipse opacity="0.5" cx="16" cy="17" rx="5" ry="3" fill="currentColor"></ellipse>
-                                <circle cx="9" cy="6" r="4" fill="currentColor"></circle>
-                                <ellipse cx="9" cy="17" rx="7" ry="4" fill="currentColor"></ellipse>
-                            </svg>
+                                <svg class="shrink-0 group-hover:!text-primary" width="20" height="20" viewBox="0 0 24 24">
+                                        <circle opacity="0.5" cx="15" cy="6" r="3" fill="currentColor"></circle>
+                                        <ellipse opacity="0.5" cx="16" cy="17" rx="5" ry="3" fill="currentColor"></ellipse>
+                                        <circle cx="9" cy="6" r="4" fill="currentColor"></circle>
+                                        <ellipse cx="9" cy="17" rx="7" ry="4" fill="currentColor"></ellipse>
+                                </svg>
                                     <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Users</span>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('permission.index') }}" class="{{ set_active(['permission.index']) }} group">
+                                <div class="flex items-center">
+                                    <svg class="shrink-0 group-hover:!text-primary" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path opacity="0.5"
+                                            d="M12 2L19 5V11C19 16 15.5 20.5 12 22C8.5 20.5 5 16 5 11V5L12 2Z"
+                                            fill="currentColor" />
+                                        <path
+                                            d="M10.5 12.5L12 14L15.5 10.5"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+
+                                    <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">
+                                        Permissions
+                                    </span>
+                                </div>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('role.index') }}" class="{{ set_active(['role.index']) }} group">
+                                <div class="flex items-center">
+                                    <svg class="shrink-0 group-hover:!text-primary" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path opacity="0.5"
+                                            d="M12 2L19 5V11C19 16 15.5 20.5 12 22C8.5 20.5 5 16 5 11V5L12 2Z"
+                                            fill="currentColor" />
+                                        <path
+                                            d="M10.5 12.5L12 14L15.5 10.5"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+
+                                    <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">
+                                        Roles
+                                    </span>
                                 </div>
                             </a>
                         </li>
