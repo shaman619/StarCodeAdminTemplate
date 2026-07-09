@@ -61,16 +61,12 @@
                     orderable: false
                 },
                 {
-                    data: 'display_name',
-                    name: 'display_name'
-                },
-                {
                     data: 'name',
                     name: 'name'
                 },
                 {
-                    data: 'created_at',
-                    name: 'created_at'
+                    data: 'permissions',
+                    name: 'permissions'
                 },
                 {
                     data: 'action',

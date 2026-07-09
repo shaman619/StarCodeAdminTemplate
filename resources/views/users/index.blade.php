@@ -115,7 +115,13 @@
 
                         table.ajax.reload(null, false);
 
-                        showSuccess(response.message);
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success!',
+                            text: response.message,
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
 
                     },
 
@@ -126,16 +132,22 @@
                             $('.error-text').text('');
 
                             $.each(xhr.responseJSON.errors, function(key, value) {
-
                                 $('.' + key + '_err').text(value[0]);
-
                             });
 
-                            showValidation('Please correct the highlighted fields.');
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'Validation Error',
+                                text: 'Please correct the highlighted fields.'
+                            });
 
                         } else {
 
-                            showError('Something went wrong. Please try again.');
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: 'Something went wrong. Please try again.'
+                            });
 
                         }
 
@@ -174,8 +186,7 @@
             }, 10);
         }
 
-        function editUser(id)
-        {
+        function editUser(id) {
             $('.error-text').text('');
 
             let url = "{{ route('users.edit', ':id') }}";
@@ -194,7 +205,7 @@
                     .removeClass('hidden')
                     .addClass('flex');
 
-                setTimeout(function () {
+                setTimeout(function() {
                     $('#editUserModal > div')
                         .removeClass('scale-95')
                         .addClass('scale-100');
@@ -203,7 +214,7 @@
             });
         }
 
-        $('#editUserForm').submit(function(e){
+        $('#editUserForm').submit(function(e) {
 
             e.preventDefault();
 
@@ -215,13 +226,13 @@
             url = url.replace(':id', id);
 
             $('#updateBtn')
-                .prop('disabled',true)
+                .prop('disabled', true)
                 .text('Updating...');
 
             $.ajax({
 
                 url: url,
-                type: "POST", 
+                type: "POST",
                 data: $('#editUserForm').serialize(),
 
                 success: function(response) {
@@ -230,7 +241,13 @@
 
                     table.ajax.reload(null, false);
 
-                    showSuccess(response.message);
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: response.message,
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
 
                 },
 
@@ -244,19 +261,28 @@
                             $('.edit_' + key + '_err').text(value[0]);
                         });
 
-                        showValidation('Please correct the highlighted fields.');
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Validation Error',
+                            text: 'Please correct the highlighted fields.'
+                        });
 
                     } else {
 
-                        showError('Something went wrong. Please try again.');
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Something went wrong. Please try again.'
+                        });
 
                     }
 
                 },
-                complete:function(){
+
+                complete: function() {
 
                     $('#updateBtn')
-                        .prop('disabled',false)
+                        .prop('disabled', false)
                         .text('Update User');
 
                 }
@@ -272,21 +298,19 @@
             }, 150);
         }
 
-        function closeEditModal()
-        {
+        function closeEditModal() {
             $('#editUserModal > div')
                 .removeClass('scale-100')
                 .addClass('scale-95');
 
-            setTimeout(function(){
+            setTimeout(function() {
 
                 $('#editUserModal')
                     .addClass('hidden')
                     .removeClass('flex');
 
-            },150);
+            }, 150);
         }
-
     </script>
 
 @endsection
