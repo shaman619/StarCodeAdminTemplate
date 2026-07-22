@@ -2,8 +2,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Yajra\DataTables\Facades\DataTables;
@@ -164,7 +166,7 @@ class RoleController extends Controller
 
         $permissions = Permission::all();
 
-        $rolePermissions = $role->permissions->pluck('id')->map(fn($id) => (string) $id)->toArray();
+        $rolePermissions = $role->permissions->pluck('name')->map(fn($id) => (string) $id)->toArray();
 
         return view('role.edit', compact(
             'role',
@@ -173,27 +175,64 @@ class RoleController extends Controller
         ));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
-        dd($request->all());
+        try {
 
-        $request->validate([
-            'name'       => 'required|unique:roles,name,' . $id,
-            'permission' => 'required|array',
-        ]);
+            // dd($request->all());
 
-        $role = Role::findOrFail($id);
+            $request->validate([
+                'name'       => 'required|unique:roles,name,' . $id,
+                'permission' => 'required|array',
+            ]);
 
-        $role->update([
-            'name' => $request->name,
-        ]);
+            DB::beginTransaction();
 
-        $role->syncPermissions($request->permission);
+            $role = Role::findOrFail($id);
 
-        return response()->json([
-            'status'  => true,
-            'message' => 'Role updated successfully.',
-        ]);
+            $role->update([
+                'name' => $request->name,
+            ]);
+
+            $role->syncPermissions($request->permission);
+
+            DB::commit();
+
+            return response()->json([
+                'status'  => true,
+                'message' => 'Role updated successfully.',
+            ], 200);
+
+        } catch (ValidationException $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'status'  => false,
+                'message' => 'Validation failed.',
+                'errors'  => $e->errors(),
+            ], 422);
+
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'status'  => false,
+                'message' => 'Role not found.',
+            ], 404);
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            // dd($e);
+
+            \Log::error('Role Update Error: ' . $e->getMessage(), [
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json([
+                'status'  => false,
+                'message' => 'Something went wrong while updating the role.',
+            ], 500);
+        }
     }
 
 }

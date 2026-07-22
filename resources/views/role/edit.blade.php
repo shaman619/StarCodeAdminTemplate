@@ -16,6 +16,7 @@
             <div class="p-5">
                 <div x-data="roleForm">
 
+                    <!-- Success / Error alerts -->
                     <template x-if="successMessage">
                         <div class="flex items-center p-4 mb-4 text-sm text-emerald-800 rounded-lg bg-emerald-50 border border-emerald-200 dark:bg-gray-800 dark:text-emerald-400 dark:border-emerald-800 bg-success"
                             role="alert">
@@ -45,6 +46,7 @@
                         @csrf
                         @method('PUT')
 
+                        <!-- Role Name -->
                         <div class="mb-5">
                             <label class="form-label">Role Name</label>
                             <input type="text" name="name" class="form-input" x-model="form.name">
@@ -54,6 +56,7 @@
                             </template>
                         </div>
 
+                        <!-- Permissions section -->
                         <div class="flex justify-between items-center mb-4">
                             <h5 class="text-lg font-semibold">Permissions</h5>
 
@@ -71,19 +74,19 @@
                         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-5 mt-2">
                             @foreach ($permissions as $permission)
                                 <label class="flex items-center cursor-pointer">
-                                    <input type="checkbox" class="form-checkbox" value="{{ $permission->id }}"
-                                        x-model="form.permission">
-
+                                    <input
+                                        type="checkbox"
+                                        class="form-checkbox"
+                                        name="permission[]"
+                                        value="{{ $permission->name }}"
+                                        x-model="form.permission"
+                                    >
                                     <span class="ml-2">
                                         {{ ucfirst(str_replace('.', ' ', $permission->display_name ?? $permission->name)) }}
                                     </span>
                                 </label>
                             @endforeach
                         </div>
-
-                        <template x-for="permissionId in form.permission" :key="permissionId">
-                            <input type="hidden" name="permission[]" :value="permissionId">
-                        </template>
 
                         <button type="submit" class="btn btn-primary">
                             Update Role
@@ -102,7 +105,7 @@
             Alpine.data('roleForm', () => ({
                 form: {
                     name: @json($role->name),
-                    permission: @json($rolePermissions)
+                    permission: @json($rolePermissions) // array of permission NAMES
                 },
 
                 errors: {},
@@ -132,15 +135,16 @@
                         document.querySelector('meta[name="csrf-token"]')?.content ||
                         document.querySelector('input[name="_token"]')?.value;
 
+                    const formData = new FormData(e.target);
+
                     fetch("{{ route('role.update', $role->id) }}", {
                             method: "POST",
                             headers: {
                                 "X-CSRF-TOKEN": csrfToken,
                                 "Accept": "application/json",
                             },
-                            body: new FormData(e.target)
+                            body: formData
                         })
-
                         .then(async response => {
                             const data = await response.json();
 
@@ -157,14 +161,6 @@
 
                             this.successMessage = data.message;
                             this.hideAlert('success');
-
-                            // Reset form
-                            this.form = {
-                                name: '',
-                                permission: []
-                            };
-
-                            e.target.reset();
                         })
                         .catch(() => {
                             this.errorMessage = 'Something went wrong. Please try again.';
@@ -173,9 +169,10 @@
                 },
 
                 selectAll() {
+                    // Set the model to all permission names
                     this.form.permission = [
                         @foreach ($permissions as $permission)
-                            '{{ $permission->id }}',
+                            '{{ $permission->name }}',
                         @endforeach
                     ];
                 },

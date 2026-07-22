@@ -35,8 +35,7 @@ Route::group(['middleware' => 'auth'], function () {
 
     //Roles
     Route::get('roles-datatable', [RoleController::class,'datatable'])->name('roles.datatable');
-    Route::put('/role/{id}', [RoleController::class, 'update'])
-    ->name('role.update');
+    Route::put('/role/{id}', [RoleController::class, 'update'])->name('role.update');
     
     Route::resource('role', RoleController::class);  
 
