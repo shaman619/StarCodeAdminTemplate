@@ -35,6 +35,7 @@
                     </table>
                 </div>
             </div>
+            
         </div>
     </div>
 
@@ -343,6 +344,10 @@
 
             }, 150);
         }
+
+setTimeout(function () {
+    $('#permissionTable').DataTable().columns.adjust().draw();
+}, 300);
     </script>
 
 @endsection

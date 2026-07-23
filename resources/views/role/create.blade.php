@@ -86,9 +86,15 @@
                             <input type="hidden" name="permission[]" :value="permissionId">
                         </template>
 
-                        <button type="submit" class="btn btn-primary">
-                            Save Role
-                        </button>
+                        <div class="flex justify-center items-center gap-3 mt-4">
+                            <a href="{{ route('role.index') }}" class="btn btn-danger">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn btn-primary">
+                                Save 
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>

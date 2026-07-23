@@ -4,8 +4,8 @@
         <div class="h-full bg-white dark:bg-[#0e1726]">
             <div class="flex items-center justify-between px-4 py-3">
                 <a href="" class="main-logo flex shrink-0 items-center">
-                    <img class="ml-[5px] w-8 flex-none" src="{{ asset('assets/images/logo.png') }}" alt="image">
-                    <span class="align-middle text-2xl font-semibold ltr:ml-1.5 rtl:mr-1.5 dark:text-white-light lg:inline">StarCode Kh</span>
+                    <img class="ml-[5px] w-8 flex-none" src="https://scontent.fdac178-1.fna.fbcdn.net/v/t39.30808-6/539352097_4374113582874778_2238345806980279532_n.jpg?stp=dst-jpg_tt6&cstp=mx1224x1228&ctp=s1224x1228&_nc_cat=111&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=48whXdE7N5QQ7kNvwHzaf9X&_nc_oc=AdrOOmhGdYFRNlZqXmibE5tsrcSumPotH05pnzPnYJhDvuuB-prpidnTpRd_Y61jwhw&_nc_zt=23&_nc_ht=scontent.fdac178-1.fna&_nc_gid=ehUeDA_JEiwIF5PC4KVmSQ&_nc_ss=7b289&oh=00_AQBjHDtT7rs_Oq7tXCe3Lm_diC6VhV3abJBQ99uZtbxZYQ&oe=6A67B0BA" alt="image">
+                    <span class="align-middle text-2xl font-semibold ltr:ml-1.5 rtl:mr-1.5 dark:text-white-light lg:inline">Shaman</span>
                 </a>
                 <a href="javascript:;" class="collapse-icon flex h-8 w-8 items-center rounded-full transition duration-300 hover:bg-gray-500/10 rtl:rotate-180 dark:text-white-light dark:hover:bg-dark-light/10" @click="$store.app.toggleSidebar()">
                     <svg class="m-auto h-5 w-5" width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

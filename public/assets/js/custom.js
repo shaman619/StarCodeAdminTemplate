@@ -221,10 +221,22 @@
                 }
             },
 
-            // sidebar
             sidebar: false,
+
             toggleSidebar() {
                 this.sidebar = !this.sidebar;
+
+                setTimeout(() => {
+                    window.dispatchEvent(new Event('resize'));
+
+                    // Adjust all DataTables
+                    if ($.fn.dataTable) {
+                        $.fn.dataTable.tables({ visible: true, api: true })
+                            .columns.adjust()
+                            .responsive.recalc()
+                            .draw(false);
+                    }
+                }, 300); // Match your sidebar transition duration
             },
         });
     });
