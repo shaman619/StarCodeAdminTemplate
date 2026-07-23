@@ -226,17 +226,9 @@
             toggleSidebar() {
                 this.sidebar = !this.sidebar;
 
-                setTimeout(() => {
-                    window.dispatchEvent(new Event('resize'));
-
-                    // Adjust all DataTables
-                    if ($.fn.dataTable) {
-                        $.fn.dataTable.tables({ visible: true, api: true })
-                            .columns.adjust()
-                            .responsive.recalc()
-                            .draw(false);
-                    }
-                }, 300); // Match your sidebar transition duration
+                // datatable-fix.js hooks this method and handles
+                // columns.adjust() / responsive.recalc() after the
+                // CSS transition (300ms) completes. No inline code needed here.
             },
         });
     });

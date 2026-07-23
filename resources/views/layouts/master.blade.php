@@ -305,6 +305,9 @@
 
     <script src="https://cdn.datatables.net/1.13.11/js/dataTables.bootstrap5.min.js"></script>
 
+    <!-- DataTable sidebar-toggle / resize fix (must load after DataTables) -->
+    <script src="{{ asset('assets/js/datatable-fix.js') }}"></script>
+
     <script>
         document.addEventListener('alpine:init', () => {
             // main section

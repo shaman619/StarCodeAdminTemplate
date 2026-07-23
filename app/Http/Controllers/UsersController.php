@@ -18,7 +18,31 @@ class UsersController extends Controller
 
     public function profile()
     {
-        return view('users.profile');
+        $user = auth()->user();
+
+        $profileData = [
+            'id'            => $user->id,
+            'user_id'       => $user->user_id,
+            'name'          => $user->name,
+            'email'         => $user->email,
+            'avatar'        => $user->avatar ? asset('storage/' . $user->avatar) : asset('assets/images/profile-34.jpeg'),
+            'phone'         => $user->phone_number,
+            'position'      => $user->position ?? 'Not Set',
+            'department'    => $user->department ?? 'Not Set',
+            'role'          => $user->role_name ?? 'User',
+            'status'        => $user->status ?? 'Active',
+            'join_date'     => $user->join_date ? \Carbon\Carbon::parse($user->join_date)->format('M d, Y') : 'N/A',
+            'last_login'    => $user->last_login ? \Carbon\Carbon::parse($user->last_login)->diffForHumans() : 'Never',
+            'line_manager'  => $user->line_manager ?? 'Not Assigned',
+            'created_at'    => $user->created_at->format('M d, Y'),
+        ];
+
+        return view('users.profile', compact('profileData'));
+    }
+
+    public function show(User $user)
+    {
+        return response()->json($user);
     }
 
     public function accountSettings()
@@ -156,6 +180,25 @@ class UsersController extends Controller
             'success' => true,
             'message' => 'User updated successfully.'
         ]);
+    }
+
+    public function destroy(User $user)
+    {
+        try {
+            $user->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'User deleted successfully.'
+            ]);
+        } catch (\Exception $e) {
+            Log::error($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete user.'
+            ], 500);
+        }
     }
 
 }
